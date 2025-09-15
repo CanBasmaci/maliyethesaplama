@@ -1,0 +1,255 @@
+:root {
+  --primary-color: #4a90e2;
+  --secondary-color: #f5a623;
+  --background-color: #f7f9fc;
+  --font-color: #333;
+  --border-color: #ddd;
+  --header-bg: #333;
+  --header-font-color: #fff;
+  --error-color: #d0021b;
+  --success-color: #7ed321;
+}
+
+body {
+  background-color: var(--background-color);
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  color: var(--font-color);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.container {
+  width: 1800px;
+  max-width: 100%;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table thead th,
+.table thead td {
+  background-color: var(--header-bg);
+  color: var(--header-font-color);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: #f2f2f2;
+}
+
+.table input[type="text"],
+.table input[type="number"],
+.table textarea {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.table input[type="text"]:focus,
+.table input[type="number"]:focus,
+.table textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.table input[type="radio"] {
+  margin-right: 8px;
+  accent-color: var(--primary-color);
+}
+
+.table textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.kirmizi {
+  color: var(--error-color);
+  font-weight: bold;
+  display: block;
+  margin: 15px 0;
+  text-align: center;
+  background-color: rgba(208, 2, 27, 0.1);
+  padding: 10px;
+  border-radius: 6px;
+}
+
+input[type="submit"] {
+  background: linear-gradient(45deg, var(--primary-color), #3a7bd5);
+  color: #fff;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  display: block;
+  width: 50%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.table-alt {
+  width: 100%;
+}
+.sonuc {
+  width: 48%;
+  border-radius: 8px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+
+td[width="30%"] > input {
+  width: 100%;
+  box-sizing: border-box; /* Taşmayı önler */
+}
+
+.td-fiyat {
+  width: 40%;
+}
+
+.td-kur {
+  text-align: center;
+}
+
+.td-kur .switch {
+  margin: 0 10px;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(14px);
+  -ms-transform: translateX(14px);
+  transform: translateX(14px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+input {
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  .container {
+    width: 100%;
+    padding: 10px;
+  }
+  .table th,
+  .table td {
+    padding: 8px;
+  }
+  .td-fiyat {
+    width: 70%;
+  }
+  .table input[type="text"],
+  .table input[type="number"] {
+    width: 100%;
+    padding: 8px;
+  }
+  .row {
+    flex-direction: column;
+  }
+  .sonuc {
+    width: 100%;
+    margin-top: 15px;
+  }
+  input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+  }
+}
